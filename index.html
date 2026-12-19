@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anya Vance — Audiovisual EQ AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0d0f12; color: #f3f4f6; }
+        .glow-avatar { box-shadow: 0 0 30px rgba(167, 139, 250, 0.15); }
+        .pulse-mic { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen justify-between p-4 md:p-8">
+
+    <!-- Header / Brand -->
+    <header class="max-w-5xl mx-auto w-full flex items-center justify-between py-4">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-violet-600 flex items-center justify-center font-bold text-lg text-white shadow-lg">A</div>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight text-white">ANYA VANCE</h1>
+                <p class="text-xs text-violet-400 font-medium tracking-wide">EMOTIONAL INTELLIGENCE • AUDIOVISUAL AI</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400">
+                <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                System Ready
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-3 gap-6 my-4">
+        
+        <!-- Video Avatar Display (Left 2 Columns) -->
+        <div class="md:col-span-2 bg-[#14181f] border border-gray-800 rounded-2xl overflow-hidden flex flex-col relative glow-avatar min-h-[450px]">
+            <div class="absolute top-4 left-4 z-10 flex space-x-2">
+                <span class="bg-black/50 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-gray-200">Interactive Stream</span>
+            </div>
+            
+            <!-- Video Container -->
+            <div class="flex-grow flex items-center justify-center bg-gray-950 relative">
+                <!-- Fallback / Idle Avatar Image -->
+                <img id="avatarPlaceholder" src="my_file_d48102_3.jpg" class="w-full h-full object-cover transition-opacity duration-500" alt="Anya Vance">
+                
+                <!-- Real-time WebRTC Video Stream -->
+                <video id="avatarVideoStream" class="absolute top-0 left-0 w-full h-full object-cover hidden" autoplay playsinline></video>
+                
+                <!-- Live EQ Audio Waveform Overlay -->
+                <div id="eqWaveform" class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 flex items-center justify-between hidden">
+                    <span class="text-xs text-violet-300 font-mono tracking-wider">EQ: ATTUNED</span>
+                    <div class="flex items-center space-x-1 h-4">
+                        <div class="w-1 h-3 bg-violet-400 rounded animate-bounce"></div>
+                        <div class="w-1 h-4 bg-violet-400 rounded animate-bounce [animation-delay:0.15s]"></div>
+                        <div class="w-1 h-2 bg-violet-400 rounded animate-bounce [animation-delay:0.3s]"></div>
+                        <div class="w-1 h-3 bg-violet-400 rounded animate-bounce [animation-delay:0.45s]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Indicator -->
+            <div class="p-4 bg-[#11141a] border-t border-gray-800 flex items-center justify-between">
+                <span id="sessionStatus" class="text-sm text-gray-400">Click "Connect Session" to wake Anya</span>
+                <span id="latencyIndicator" class="text-xs text-gray-500 font-mono">-- ms latency</span>
+            </div>
+        </div>
+
+        <!-- Right Panel: Conversation Log & Emotional Sentiment -->
+        <div class="bg-[#14181f] border border-gray-800 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+                <h3 class="text-sm font-semibold tracking-wider text-gray-400 uppercase mb-3">Emotional Resonance Log</h3>
+                <div id="transcriptBox" class="space-y-4 max-h-[320px] overflow-y-auto pr-2 text-sm text-gray-300">
+                    <div class="p-3 bg-gray-900/50 rounded-xl border border-gray-800 text-xs text-gray-400 text-center italic">
+                        Start talking to Anya. Her emotional perception and transcript will show up here.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic EQ Sentiment Panel -->
+            <div class="mt-4 pt-4 border-t border-gray-800 space-y-3">
+                <div class="flex justify-between text-xs text-gray-400">
+                    <span>User Sentiment Detected:</span>
+                    <span id="detectedSentiment" class="text-violet-400 font-semibold">—</span>
+                </div>
+                <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                    <div id="empathyBar" class="bg-violet-500 h-full w-0 transition-all duration-500"></div>
+                </div>
+                <div class="text-xs text-gray-500 italic">
+                    Anya adapts her cadence & phrasing to your vocal sentiment in real time.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Control Bar -->
+    <footer class="max-w-5xl mx-auto w-full bg-[#14181f] border border-gray-800 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center space-x-3">
+            <button id="connectBtn" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-medium text-sm transition shadow-lg shadow-violet-600/20 flex items-center space-x-2">
+                <span>Connect Session</span>
+            </button>
+            <button id="muteBtn" class="p-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 transition" disabled>
+                🎤 Muted
+            </button>
+        </div>
+
+        <!-- Quick interaction test prompts -->
+        <div class="flex flex-wrap gap-2 justify-center">
+            <button onclick="sendQuickPrompt('Hey Anya, let\'s explore how to design empathetic AI.')" class="px-3 py-1.5 rounded-lg bg-gray-800/60 hover:bg-gray-800 text-xs text-gray-300 border border-gray-700 transition">"How do we design empathetic AI?"</button>
+            <button onclick="sendQuickPrompt('I feel stuck on a project and a bit overwhelmed today.')" class="px-3 py-1.5 rounded-lg bg-gray-800/60 hover:bg-gray-800 text-xs text-gray-300 border border-gray-700 transition">"I'm feeling stuck today."</button>
+        </div>
+    </footer>
+
+    <script>
+        const connectBtn = document.getElementById('connectBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const sessionStatus = document.getElementById('sessionStatus');
+        const videoStream = document.getElementById('avatarVideoStream');
+        const placeholder = document.getElementById('avatarPlaceholder');
+        const transcriptBox = document.getElementById('transcriptBox');
+        const detectedSentiment = document.getElementById('detectedSentiment');
+        const empathyBar = document.getElementById('empathyBar');
+        const eqWaveform = document.getElementById('eqWaveform');
+
+        let isConnected = false;
+        let peerConnection = null;
+
+        // Connect/Disconnect session handler
+        connectBtn.addEventListener('click', async () => {
+            if (!isConnected) {
+                sessionStatus.textContent = "Connecting to Anya Vance streaming API...";
+                connectBtn.disabled = true;
+
+                try {
+                    // Simulate WebRTC session init (HeyGen / Tavus WebRTC streaming standard)
+                    // In production, call your serverless proxy token endpoint:
+                    // const res = await fetch('/api/get-avatar-session');
+                    // const data = await res.json();
+                    
+                    setTimeout(() => {
+                        isConnected = true;
+                        connectBtn.disabled = false;
+                        connectBtn.textContent = "Disconnect";
+                        connectBtn.classList.replace('bg-violet-600', 'bg-red-600/80');
+                        connectBtn.classList.replace('hover:bg-violet-500', 'hover:bg-red-700');
+                        muteBtn.disabled = false;
+                        muteBtn.innerHTML = "🎙️ Mic On";
+                        
+                        placeholder.classList.add('opacity-40');
+                        eqWaveform.classList.remove('hidden');
+                        sessionStatus.textContent = "Connected • Anya Vance is listening";
+                        
+                        addMessage("Anya", "Hi there. I'm Anya. I'm really glad we're connecting—take your time, whenever you're ready to jump in.");
+                        updateEQ("Calm / Attentive", 85);
+                    }, 1500);
+                } catch (err) {
+                    sessionStatus.textContent = "Error connecting: " + err.message;
+                    connectBtn.disabled = false;
+                }
+            } else {
+                // Disconnect
+                isConnected = false;
+                connectBtn.textContent = "Connect Session";
+                connectBtn.classList.replace('bg-red-600/80', 'bg-violet-600');
+                connectBtn.classList.replace('hover:bg-red-700', 'hover:bg-violet-500');
+                muteBtn.disabled = true;
+                muteBtn.innerHTML = "🎤 Muted";
+                placeholder.classList.remove('opacity-40');
+                eqWaveform.classList.add('hidden');
+                sessionStatus.textContent = "Session closed. Click to wake Anya.";
+                updateEQ("—", 0);
+            }
+        });
+
+        function addMessage(sender, text) {
+            const msg = document.createElement('div');
+            msg.className = `p-3 rounded-xl text-sm ${sender === 'You' ? 'bg-gray-800/80 text-white ml-6 border border-gray-700' : 'bg-violet-950/20 text-violet-100 mr-6 border border-violet-900/50'}`;
+            msg.innerHTML = `<strong class="text-xs uppercase tracking-wider block mb-1 ${sender === 'You' ? 'text-gray-400' : 'text-violet-400'}">${sender}</strong>${text}`;
+            transcriptBox.appendChild(msg);
+            transcriptBox.scrollTop = transcriptBox.scrollHeight;
+        }
+
+        function updateEQ(sentiment, level) {
+            detectedSentiment.textContent = sentiment;
+            empathyBar.style.width = `${level}%`;
+        }
+
+        function sendQuickPrompt(promptText) {
+            if (!isConnected) {
+                alert("Please click 'Connect Session' first!");
+                return;
+            }
+            addMessage("You", promptText);
+            sessionStatus.textContent = "Anya is thinking...";
+            
+            setTimeout(() => {
+                if (promptText.includes('overwhelmed')) {
+                    addMessage("Anya", "[thoughtful pause] I hear you. When things pile up like that, even trying to figure out where to start can feel draining. Let's take a beat—what's the one thing weighing on you most right now?");
+                    updateEQ("Empathetic / Supportive", 95);
+                } else {
+                    addMessage("Anya", "Empathetic AI starts by prioritizing listening over broadcasting. It's about letting pauses breathe and picking up on how someone is saying something, not just what words they use.");
+                    updateEQ("Reflective / Engaged", 88);
+                }
+                sessionStatus.textContent = "Connected • Anya Vance is listening";
+            }, 1800);
+        }
+    </script>
+</body>
+</html>
